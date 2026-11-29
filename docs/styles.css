@@ -95,6 +95,14 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   border-right: 1px solid var(--line);
   padding: 34px 26px 60px 28px;
 }
+.sidebar-home {
+  display: block;
+  margin-bottom: 22px;
+  color: var(--muted);
+  font: 700 10px/1.6 var(--mono);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
 .sidebar-heading {
   margin: 0 0 12px;
   color: var(--muted);
