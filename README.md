@@ -14,7 +14,8 @@ The documentation is a static, no-build website. The entry page is
 - `index.html`: short redirect to the documentation landing page
 - `docs/index.html`: documentation overview and searchable section cards
 - `docs/styles.css`: shared responsive layout and design
-- `docs/script.js`: search and mobile sidebar behavior
+- `docs/script.js`: search, mobile sidebar, and animation pause behavior
+- `docs/use-cases.html`: animated Dual, Share, and Tap use cases
 - `docs/*.html`: setup, safety, mode, configuration, update, troubleshooting,
   specification, and optional integration pages
 - `.nojekyll`: prevents Jekyll processing on GitHub Pages

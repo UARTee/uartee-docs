@@ -26,3 +26,28 @@ if (menuButton && sidebar) {
     menuButton.setAttribute('aria-expanded', String(open));
   });
 }
+
+const animations = [...document.querySelectorAll('svg.uc-anim')];
+const animationToggle = document.querySelector('[data-anim-toggle]');
+
+if (animations.length && animationToggle) {
+  const setPaused = (paused) => {
+    animations.forEach((svg) => {
+      if (paused) svg.pauseAnimations();
+      else svg.unpauseAnimations();
+    });
+    animationToggle.setAttribute('aria-pressed', String(paused));
+    animationToggle.textContent = paused ? 'Play animations' : 'Pause animations';
+  };
+
+  animationToggle.hidden = false;
+  animationToggle.addEventListener('click', () => {
+    setPaused(animationToggle.getAttribute('aria-pressed') !== 'true');
+  });
+
+  // Reduced motion: start paused on a frame where the moving dots are visible.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    animations.forEach((svg) => svg.setCurrentTime(Number(svg.dataset.still)));
+    setPaused(true);
+  }
+}

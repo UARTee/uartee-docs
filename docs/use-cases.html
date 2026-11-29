@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Animated use cases for the UARTee Dual, Share and Tap connection modes.">
+  <title>Use cases - UARTee Documentation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">U</span><span>UART<em>ee</em> <span style="color:var(--muted);font-weight:500">Docs</span></span></a><div></div><div class="top-actions"><a href="https://github.com/UARTee">GitHub ↗</a><button class="menu-button" type="button" aria-label="Open navigation" data-menu-button>☰</button></div></header>
+  <div class="docs-shell">
+    <aside class="sidebar" data-sidebar><p class="sidebar-heading">Documentation</p><nav><a href="index.html">Overview</a><a class="active" href="use-cases.html">Use cases</a><a href="getting-started.html">Getting started</a><a href="wiring-safety.html">Wiring and safety</a><a href="connection-modes.html">Connection modes</a><a href="configuration.html">Configuration</a><a href="firmware-updates.html">Firmware updates</a><a href="troubleshooting.html">Troubleshooting</a><a href="specifications.html">Specifications</a><a href="mcp-integration.html">MCP integration</a></nav><div class="sidebar-status"><strong>IN DEVELOPMENT</strong><br>Release claims are revision-specific.</div></aside>
+    <main class="content">
+      <p class="breadcrumb">UARTee / Use cases</p>
+      <p class="eyebrow">See it work</p>
+      <h1>Use cases</h1>
+      <p class="lede">Three short animations show where the data goes in each UARTee mode, and when each mode helps.</p>
+      <article class="page-content">
+        <div class="notice"><strong>Concept animations</strong>These pictures show the intended data routing of each mode. They are not wiring diagrams, and they do not show pin positions, timing or the final board. Port numbers are only labels for the pictures; real port names depend on your computer. UARTee is still in development.</div>
+        <p><button class="uc-toggle" type="button" aria-pressed="false" data-anim-toggle hidden>Pause animations</button></p>
+
+        <h2 id="dual">Dual: two consoles, one cable</h2>
+        <p>Use Dual when you have two separate UARTs and want to talk to both at the same time.</p>
+        <figure class="uc-figure">
+          <div class="uc-scroll">
+            <svg class="uc-anim" viewBox="0 0 800 280" role="img" aria-labelledby="uc-dual-title uc-dual-desc" data-still="2.4">
+              <title id="uc-dual-title">Dual mode data flow</title>
+              <desc id="uc-dual-desc">Two terminals on the computer each talk to their own target through UARTee. Terminal 1 uses UART A and target 1. Terminal 2 uses UART B and target 2. Both share one USB cable and stay independent.</desc>
+              <rect class="uc-cable" x="246" y="114" width="110" height="52" rx="26"/>
+              <text class="uc-sub" x="293" y="104">ONE USB CABLE</text>
+              <rect class="uc-unit" x="340" y="30" width="130" height="220" rx="8"/>
+              <text class="uc-unit-name" x="405" y="58">UARTee</text>
+              <text class="uc-sub" x="405" y="238">DUAL MODE</text>
+              <text class="uc-sub" x="534" y="58">UART A</text>
+              <text class="uc-sub" x="534" y="202">UART B</text>
+              <path id="uc-dual-1" class="uc-wire" d="M202,68 C230,68 222,128 250,128 L340,128 C405,128 405,68 470,68 L598,68"/>
+              <path id="uc-dual-2" class="uc-wire" d="M202,212 C230,212 222,152 250,152 L340,152 C405,152 405,212 470,212 L598,212"/>
+              <rect class="uc-box" x="12" y="36" width="190" height="64" rx="7"/>
+              <text class="uc-title" x="107" y="64">Terminal 1</text>
+              <text class="uc-sub" x="107" y="84">USB SERIAL PORT 1</text>
+              <rect class="uc-box" x="12" y="180" width="190" height="64" rx="7"/>
+              <text class="uc-title" x="107" y="208">Terminal 2</text>
+              <text class="uc-sub" x="107" y="228">USB SERIAL PORT 2</text>
+              <rect class="uc-box" x="598" y="36" width="190" height="64" rx="7"/>
+              <text class="uc-title" x="693" y="64">Target 1</text>
+              <text class="uc-sub" x="693" y="84">E.G. MAIN PROCESSOR</text>
+              <rect class="uc-box" x="598" y="180" width="190" height="64" rx="7"/>
+              <text class="uc-title" x="693" y="208">Target 2</text>
+              <text class="uc-sub" x="693" y="228">E.G. SECOND PROCESSOR</text>
+              <circle class="uc-dot uc-dot-out" r="6" opacity="0">
+                <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.05;0.45;1"><mpath href="#uc-dual-1"/></animateMotion>
+                <animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.05;0.45"/>
+              </circle>
+              <circle class="uc-dot uc-dot-in" r="6" opacity="0">
+                <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="1;1;0;0" keyTimes="0;0.55;0.95;1"><mpath href="#uc-dual-1"/></animateMotion>
+                <animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.55;0.95"/>
+              </circle>
+              <circle class="uc-dot uc-dot-in" r="6" opacity="0">
+                <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="1;1;0;0" keyTimes="0;0.15;0.55;1"><mpath href="#uc-dual-2"/></animateMotion>
+                <animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.15;0.55"/>
+              </circle>
+              <circle class="uc-dot uc-dot-out" r="6" opacity="0">
+                <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.6;0.95;1"><mpath href="#uc-dual-2"/></animateMotion>
+                <animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.6;0.95"/>
+              </circle>
+            </svg>
+          </div>
+          <p class="uc-hint">Swipe sideways to see the whole picture.</p>
+          <figcaption><span class="uc-key">Data from a target</span><span class="uc-key uc-key-dark">Data you send</span></figcaption>
+        </figure>
+        <h3>What happens</h3>
+        <ol>
+          <li>Your computer shows two USB serial ports.</li>
+          <li>One port is connected to UART A. The other port is connected to UART B.</li>
+          <li>Each port sends and receives on its own. The two channels are independent.</li>
+        </ol>
+        <h3>Good for</h3>
+        <ul>
+          <li>A board with two processors, each with its own console.</li>
+          <li>A boot log on one UART and a command shell on another.</li>
+          <li>Two different boards that you want to watch side by side.</li>
+        </ul>
+
+        <h2 id="share">Share: one console, two views</h2>
+        <p>Use Share when two programs need to see the same serial output. A serial port normally works well with only one program at a time.</p>
+        <figure class="uc-figure">
+          <div class="uc-scroll">
+            <svg class="uc-anim" viewBox="0 0 800 280" role="img" aria-labelledby="uc-share-title uc-share-desc" data-still="6.4">
+              <title id="uc-share-title">Share mode data flow</title>
+              <desc id="uc-share-desc">One target sends data to UARTee. UARTee copies that data to two USB serial ports. The terminal on the control port can read and send. The logger on the monitor port can only read.</desc>
+              <rect class="uc-cable" x="246" y="114" width="110" height="52" rx="26"/>
+              <text class="uc-sub" x="293" y="104">ONE USB CABLE</text>
+              <rect class="uc-unit" x="340" y="30" width="130" height="220" rx="8"/>
+              <text class="uc-unit-name" x="405" y="58">UARTee</text>
+              <text class="uc-sub" x="405" y="238">SHARE MODE</text>
+              <text class="uc-sub" x="534" y="130">UART</text>
+              <path id="uc-share-1" class="uc-wire" d="M202,68 C230,68 222,128 250,128 L340,128 C380,128 390,140 420,140 L598,140"/>
+              <path id="uc-share-2" class="uc-wire" d="M202,212 C230,212 222,152 250,152 L340,152 C380,152 390,140 420,140 L598,140"/>
+              <circle class="uc-node" cx="420" cy="140" r="4.5"/>
+              <text class="uc-sub" x="420" y="124">COPY</text>
+              <rect class="uc-box" x="12" y="36" width="190" height="64" rx="7"/>
+              <text class="uc-title" x="107" y="64">Your terminal</text>
+              <text class="uc-sub" x="107" y="84">CONTROL PORT · READ + WRITE</text>
+              <rect class="uc-box" x="12" y="180" width="190" height="64" rx="7"/>
+              <text class="uc-title" x="107" y="208">Logger or script</text>
+              <text class="uc-sub" x="107" y="228">MONITOR PORT · READ-ONLY</text>
+              <rect class="uc-box" x="598" y="108" width="190" height="64" rx="7"/>
+              <text class="uc-title" x="693" y="136">Target</text>
+              <text class="uc-sub" x="693" y="156">ONE UART</text>
+              <circle class="uc-dot uc-dot-out" r="6" opacity="0">
+                <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.05;0.42;1"><mpath href="#uc-share-1"/></animateMotion>
+                <animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.05;0.42"/>
+              </circle>
+              <circle class="uc-dot uc-dot-in" r="6" opacity="0">
+                <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="1;1;0;0" keyTimes="0;0.52;0.94;1"><mpath href="#uc-share-1"/></animateMotion>
+                <animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.52;0.94"/>
+              </circle>
+              <circle class="uc-dot uc-dot-in" r="6" opacity="0">
+                <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="1;1;0;0" keyTimes="0;0.52;0.94;1"><mpath href="#uc-share-2"/></animateMotion>
+                <animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.52;0.94"/>
+              </circle>
+            </svg>
+          </div>
+          <p class="uc-hint">Swipe sideways to see the whole picture.</p>
+          <figcaption><span class="uc-key">Data from the target, copied to both ports</span><span class="uc-key uc-key-dark">Data you send from the control port</span></figcaption>
+        </figure>
+        <h3>What happens</h3>
+        <ol>
+          <li>The target sends data to one UART on UARTee.</li>
+          <li>UARTee copies that data to two USB serial ports.</li>
+          <li>The control port is for your terminal. You can read and type.</li>
+          <li>The monitor port is read-only. A logger or script can read everything, but it cannot send anything to the target.</li>
+        </ol>
+        <h3>Good for</h3>
+        <ul>
+          <li>Typing commands in your terminal while a script saves the full log to a file.</li>
+          <li>Letting a test script wait for a certain line while you stay connected.</li>
+          <li>Keeping a log viewer open without closing your terminal.</li>
+        </ul>
+
+        <h2 id="tap">Tap: watch two devices talk</h2>
+        <p>Use Tap when two devices talk to each other over UART and you want to see both sides of the conversation.</p>
+        <figure class="uc-figure">
+          <div class="uc-scroll">
+            <svg class="uc-anim" viewBox="0 0 800 280" role="img" aria-labelledby="uc-tap-title uc-tap-desc" data-still="2.4">
+              <title id="uc-tap-title">Tap mode data flow</title>
+              <desc id="uc-tap-desc">Device A and Device B are both connected to UARTee. UARTee forwards data from A to B and from B to A. A copy of what Device A sends goes to terminal 1. A copy of what Device B sends goes to terminal 2.</desc>
+              <rect class="uc-cable" x="246" y="114" width="110" height="52" rx="26"/>
+              <text class="uc-sub" x="293" y="104">ONE USB CABLE</text>
+              <rect class="uc-unit" x="340" y="30" width="130" height="220" rx="8"/>
+              <text class="uc-unit-name" x="405" y="58">UARTee</text>
+              <text class="uc-sub" x="405" y="238">TAP MODE</text>
+              <text class="uc-sub" x="404" y="144">FORWARD</text>
+              <text class="uc-sub" x="534" y="58">UART A</text>
+              <text class="uc-sub" x="534" y="202">UART B</text>
+              <path id="uc-tap-copy-a" class="uc-wire" d="M598,68 L470,68 C405,68 405,128 340,128 L250,128 C222,128 230,68 202,68"/>
+              <path id="uc-tap-copy-b" class="uc-wire" d="M598,212 L470,212 C405,212 405,152 340,152 L250,152 C222,152 230,212 202,212"/>
+              <path id="uc-tap-forward" class="uc-wire" d="M598,68 L470,68 C425,68 425,212 470,212 L598,212"/>
+              <rect class="uc-box" x="12" y="36" width="190" height="64" rx="7"/>
+              <text class="uc-title" x="107" y="64">Terminal 1</text>
+              <text class="uc-sub" x="107" y="84">SHOWS WHAT DEVICE A SENDS</text>
+              <rect class="uc-box" x="12" y="180" width="190" height="64" rx="7"/>
+              <text class="uc-title" x="107" y="208">Terminal 2</text>
+              <text class="uc-sub" x="107" y="228">SHOWS WHAT DEVICE B SENDS</text>
+              <rect class="uc-box" x="598" y="36" width="190" height="64" rx="7"/>
+              <text class="uc-title" x="693" y="64">Device A</text>
+              <text class="uc-sub" x="693" y="84">E.G. YOUR MICROCONTROLLER</text>
+              <rect class="uc-box" x="598" y="180" width="190" height="64" rx="7"/>
+              <text class="uc-title" x="693" y="208">Device B</text>
+              <text class="uc-sub" x="693" y="228">E.G. A GPS OR MODEM MODULE</text>
+              <circle class="uc-dot uc-dot-in" r="6" opacity="0">
+                <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.05;0.45;1"><mpath href="#uc-tap-forward"/></animateMotion>
+                <animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.05;0.45"/>
+              </circle>
+              <circle class="uc-dot uc-dot-in" r="6" opacity="0">
+                <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.05;0.45;1"><mpath href="#uc-tap-copy-a"/></animateMotion>
+                <animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.05;0.45"/>
+              </circle>
+              <circle class="uc-dot uc-dot-out" r="6" opacity="0">
+                <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="1;1;0;0" keyTimes="0;0.53;0.93;1"><mpath href="#uc-tap-forward"/></animateMotion>
+                <animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.53;0.93"/>
+              </circle>
+              <circle class="uc-dot uc-dot-out" r="6" opacity="0">
+                <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.53;0.93;1"><mpath href="#uc-tap-copy-b"/></animateMotion>
+                <animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.53;0.93"/>
+              </circle>
+            </svg>
+          </div>
+          <p class="uc-hint">Swipe sideways to see the whole picture.</p>
+          <figcaption><span class="uc-key">Sent by Device A</span><span class="uc-key uc-key-dark">Sent by Device B</span></figcaption>
+        </figure>
+        <h3>What happens</h3>
+        <ol>
+          <li>Device A is connected to UART A. Device B is connected to UART B. They are not wired directly to each other.</li>
+          <li>UARTee forwards what Device A sends to Device B, and what Device B sends to Device A.</li>
+          <li>Your computer gets a copy of each direction on its own USB serial port.</li>
+        </ol>
+        <h3>Good for</h3>
+        <ul>
+          <li>A microcontroller and a GPS, modem or sensor module, when you want to see both the commands and the replies.</li>
+          <li>Two of your own boards that exchange messages, when one side seems to misunderstand the other.</li>
+          <li>Finding out what a device really sends before you write code for it.</li>
+        </ul>
+        <div class="notice"><strong>Tap is an active bridge</strong>The two devices talk through UARTee's firmware, so the link between them depends on UARTee being connected and running. Tap is not a passive probe, it does not isolate the devices, and it does not promise the exact timing of a direct wire.</div>
+
+        <h2 id="choose">Which mode do I need?</h2>
+        <table>
+          <thead><tr><th>You want to</th><th>Mode</th></tr></thead>
+          <tbody>
+            <tr><td>Talk to two separate UARTs at the same time</td><td><strong>Dual</strong></td></tr>
+            <tr><td>Use a terminal while a second program reads the same output</td><td><strong>Share</strong></td></tr>
+            <tr><td>See what two devices say to each other</td><td><strong>Tap</strong></td></tr>
+          </tbody>
+        </table>
+        <p>Read <a href="connection-modes.html">Connection modes</a> for more detail, and <a href="wiring-safety.html">Wiring and safety</a> before you connect anything.</p>
+      </article>
+      <nav class="page-nav"><a href="index.html"><span>Previous</span><strong>Documentation overview</strong></a><a href="getting-started.html"><span>Next</span><strong>Getting started</strong></a></nav>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
